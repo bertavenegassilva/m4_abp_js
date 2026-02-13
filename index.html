@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Consola JS - CENSE M4</title>
+</head>
+<body>
+    <h1>Aplicación Consola JS - Fundamentos</h1>
+    <button onclick="menuPrincipal()">🚀 Iniciar App Interactiva</button>
+    
+    <script>
+        // ============================================
+        // LECCIONES 1-5 CUMPLIDAS: prompt(), funciones, condicionales, bucles, arreglos, objetos
+        // ============================================
+
+        // 1. Operaciones matemáticas (switch + validaciones)
+        function calcular(operacion, num1, num2) {
+            if (isNaN(num1) || isNaN(num2)) return "❌ Error: Ingresa números válidos";
+            switch (operacion) {
+                case "sumar": return num1 + num2;
+                case "restar": return num1 - num2;
+                case "multiplicar": return num1 * num2;
+                case "dividir": return num2 !== 0 ? num1 / num2 : "❌ División por cero";
+                default: return "❌ Operación inválida";
+            }
+        }
+
+        // 2. Filtrar números (while loop)
+        function filtrarNumerosMayores(arr, limite) {
+            let resultado = [];
+            let i = 0;
+            while (i < arr.length) {
+                if (arr[i] > limite) resultado.push(arr[i]);
+                i++;
+            }
+            return resultado;
+        }
+
+        // 3. Crear objeto usuario con método
+        function crearUsuario(nombre, edad, ciudad) {
+            return {
+                nombre: nombre.trim(),
+                edad: parseInt(edad),
+                ciudad: ciudad.trim(),
+                descripcion: function() {
+                    return `👤 ${this.nombre} (${this.edad} años) de ${this.ciudad}`;
+                }
+            };
+        }
+
+        // 4. Tabla multiplicar (for loop)
+        function tablaMultiplicar(numero) {
+            let tabla = [];
+            for (let i = 1; i <= 10; i++) {
+                tabla.push(`${numero} × ${i} = ${numero * i}`);
+            }
+            return tabla;
+        }
+
+        // 5. MENÚ PRINCIPAL INTERACTIVO (do-while, if/else, prompt)
+        function menuPrincipal() {
+            console.log("🎉 App iniciada - Revisa esta consola!");
+            
+            let opcion;
+            do {
+                opcion = prompt(`
+🧮 APP CONSOLA JS - CENSE M4
+============================
+1️⃣  Calculadora (sumar/restar/multiplicar/dividir)
+2️⃣  Filtrar números > límite
+3️⃣  Crear usuario (objeto)
+4️⃣  Tabla multiplicar (1-10)
+5️⃣  Lista usuarios (arreglo objetos + forEach)
+0️⃣  Salir
+============================
+Elige opción (0-5):`).trim();
+
+                // CONDICIONALES if/else
+                if (opcion === "1") {
+                    let op = prompt("Operación (sumar/restar/multiplicar/dividir):").trim();
+                    let n1 = parseFloat(prompt("📊 Número 1:"));
+                    let n2 = parseFloat(prompt("📊 Número 2:"));
+                    console.log("✅ Resultado:", calcular(op, n1, n2));
+                } 
+                else if (opcion === "2") {
+                    let numeros = [3, 15, 7, 22, 9, 45, 1];
+                    let limite = parseFloat(prompt("🔢 Límite para filtrar > :"));
+                    console.log("📈 Números > " + limite + ":", filtrarNumerosMayores(numeros, limite));
+                } 
+                else if (opcion === "3") {
+                    let nombre = prompt("👤 Nombre:");
+                    let edad = prompt("🎂 Edad:");
+                    let ciudad = prompt("🏙️ Ciudad:");
+                    let usuario = crearUsuario(nombre, edad, ciudad);
+                    console.log("👦 Usuario:", usuario.descripcion());
+                } 
+                else if (opcion === "4") {
+                    let num = parseInt(prompt("🔢 Número para tabla:"));
+                    console.log("📋 Tabla de " + num + ":\n" + tablaMultiplicar(num).join("\n"));
+                } 
+                else if (opcion === "5") {
+                    // ARREGLO DE OBJETOS + forEach
+                    let usuarios = [
+                        crearUsuario("Berta", 28, "Chicago"),
+                        crearUsuario("Sofía", 28, "Rosario"),
+                        crearUsuario("Ana", 25, "Madrid")
+                    ];
+                    console.log("👥 Lista usuarios:");
+                    usuarios.forEach((u, index) => {
+                        console.log(`${index + 1}. ${u.descripcion()}`);
+                    });
+                } 
+                else if (opcion !== "0") {
+                    alert("❌ Opción inválida. Elige 0-5.");
+                }
+            } while (opcion !== "0");
+            
+            console.log("🏁 App finalizada. ¡Proyecto CENSE M4 completo! 📋");
+        }
+
+        // Auto-mensaje en consola (Lección 1)
+        console.log("✅ App cargada correctamente. Haz clic en el botón arriba.");
+    </script>
+</body>
+</html>
+
